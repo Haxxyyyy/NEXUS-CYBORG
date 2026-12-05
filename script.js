@@ -58,7 +58,7 @@ const sectionObserver = new IntersectionObserver(entries => {
 sections.forEach(section => sectionObserver.observe(section));
 
 if (window.matchMedia("(pointer:fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  let glow = document.createElement("div");
+  const glow = document.createElement("div");
   glow.className = "cursor-glow";
   glow.style.cssText = "position:fixed;width:220px;height:220px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(57,153,255,.055),transparent 70%);transform:translate(-50%,-50%);";
   document.body.appendChild(glow);
