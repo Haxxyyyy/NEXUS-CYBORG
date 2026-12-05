@@ -1,20 +1,20 @@
 # NEXUS — Cybernetic Interface
 
-A responsive, futuristic landing page concept exploring the intersection of human potential, artificial intelligence, robotics, neural interfaces and space technology.
+A responsive, cinematic landing page concept exploring the intersection of human potential, artificial intelligence, robotics, neural interfaces and space technology.
 
 > **Independent concept project.** This is not an official IIT Bombay Techfest website or an official representation of Techfest.
 
 ## Preview
 
-Open `index.html` in a browser, or run the project with VS Code Live Server.
+- Live site: https://nexus-cyborg-ss-ed6e.vercel.app
+- Repository: https://github.com/Haxxyyyy/NEXUS-CYBORG
 
 ## Built with
 
 - HTML5
-- CSS3 (custom layouts, responsive breakpoints, gradients, animations and glass-inspired panels)
-- Vanilla JavaScript (loader, mobile navigation, scroll progress and reveal effects)
-
-No framework, package manager or build step is required.
+- CSS3 (responsive layouts, holographic HUD, gradients, scan effects and motion)
+- Vanilla JavaScript
+- Three.js (procedurally modelled 3D cyborg head and real-time holographic scene)
 
 ## Project structure
 
@@ -23,6 +23,7 @@ NEXUS-CYBORG/
 ├── index.html
 ├── style.css
 ├── script.js
+├── cyborg-scene.js
 └── README.md
 ```
 
@@ -33,31 +34,30 @@ NEXUS-CYBORG/
    git clone https://github.com/Haxxyyyy/NEXUS-CYBORG.git
    ```
 2. Open the folder in VS Code.
-3. Open `index.html` with the Live Server extension, or open the file directly in a browser.
+3. Start a local server (for example, VS Code Live Server). The Three.js scene uses ES modules and should be served over HTTP rather than opened with `file://`.
+
+## 3D hero features
+
+- Procedurally modelled transparent cyborg head using Three.js geometry
+- Cyan holographic shell, wireframe scan mesh and illuminated cybernetic details
+- Floating HUD readouts and targeting markers
+- Animated horizontal scan beam
+- Drifting particle field, orbital guides and diagnostic ticks
+- Subtle pointer-controlled rotation with a neutral return when the pointer leaves
+- Responsive camera framing and reduced-motion-aware animation
+
+The head is generated in code; no external 3D model file is required. Three.js is loaded from jsDelivr, so the interactive 3D hero requires an internet connection.
 
 ## Deploy
 
-This is a static site and can be deployed on Vercel or GitHub Pages without a build command. For Vercel, import this GitHub repository and keep the framework preset as **Other** with the project root as the deployment root.
-
-## Features
-
-- Dark holographic visual direction with cyan, blue and violet accents
-- CSS-generated animated neural-core visual
-- Responsive desktop and mobile layouts
-- Mobile navigation
-- Scroll progress indicator and section reveal animations
-- Reduced-motion accessibility support
-- Semantic page sections and basic SEO metadata
+The site is static and can be deployed on Vercel or GitHub Pages. No build command is required. Vercel is connected to the repository's `main` branch and deploys new commits automatically.
 
 ## Customisation
 
-- Edit copy and page sections in `index.html`.
-- Adjust colours, typography and layout in `style.css` using the CSS variables in `:root`.
-- Update interactions in `script.js`.
-
-## Credits and assets
-
-The holographic artwork is constructed in CSS; no third-party image assets are required. Typography is loaded from Google Fonts when a network connection is available.
+- Edit page copy and HUD labels in `index.html`.
+- Adjust the layout and visual styling in `style.css`.
+- Modify the 3D geometry, materials, lights, particles and animation in `cyborg-scene.js`.
+- Update navigation and page interactions in `script.js`.
 
 ---
 
