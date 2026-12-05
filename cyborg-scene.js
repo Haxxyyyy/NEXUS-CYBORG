@@ -43,8 +43,10 @@ const darkMaterial = new THREE.MeshStandardMaterial({
 });
 const glowMaterial = new THREE.MeshBasicMaterial({ color: 0x8df8ff });
 const violetMaterial = new THREE.MeshBasicMaterial({ color: 0x9c82ff });
-const lineMaterial = new THREE.LineBasicMaterial({ color: 0x56eaff, transparent: true, opacity: 0.72 });
-const softLineMaterial = new THREE.LineBasicMaterial({ color: 0x718dff, transparent: true, opacity: 0.38 });
+const lineMaterial = new THREE.MeshBasicMaterial({ color: 0x56eaff, transparent: true, opacity: 0.72 });
+const softLineMaterial = new THREE.MeshBasicMaterial({ color: 0x718dff, transparent: true, opacity: 0.38 });
+const strokeLineMaterial = new THREE.LineBasicMaterial({ color: 0x56eaff, transparent: true, opacity: 0.72 });
+const softStrokeMaterial = new THREE.LineBasicMaterial({ color: 0x718dff, transparent: true, opacity: 0.38 });
 
 function addMesh(geometry, material, parent = subject, position = [0, 0, 0], scale = [1, 1, 1]) {
   const mesh = new THREE.Mesh(geometry, material);
@@ -155,7 +157,7 @@ const axisGeometry = new THREE.BufferGeometry().setFromPoints([
   new THREE.Vector3(-1.65,0,0), new THREE.Vector3(1.65,0,0),
   new THREE.Vector3(0,-1.85,0), new THREE.Vector3(0,1.85,0)
 ]);
-rig.add(new THREE.LineSegments(axisGeometry, softLineMaterial));
+rig.add(new THREE.LineSegments(axisGeometry, softStrokeMaterial));
 
 // Dust-like particles drift around the projection.
 const particleCount = 420;
@@ -187,7 +189,7 @@ for (let i = 0; i < 64; i++) {
     new THREE.Vector3(Math.cos(angle)*inner, Math.sin(angle)*inner*0.78, -0.1),
     new THREE.Vector3(Math.cos(angle)*outer, Math.sin(angle)*outer*0.78, -0.1)
   ];
-  ticks.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), i % 4 === 0 ? lineMaterial : softLineMaterial));
+  ticks.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), i % 4 === 0 ? strokeLineMaterial : softStrokeMaterial));
 }
 
 const pointer = { x: 0, y: 0 };
