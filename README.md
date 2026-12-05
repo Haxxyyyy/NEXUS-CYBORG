@@ -14,7 +14,7 @@ A responsive, cinematic landing page concept exploring the intersection of human
 - HTML5
 - CSS3 (responsive layouts, holographic HUD, gradients, scan effects and motion)
 - Vanilla JavaScript
-- Three.js (procedurally modelled 3D cyborg head and real-time holographic scene)
+- Three.js with GLTFLoader for the cinematic 3D hero
 
 ## Project structure
 
@@ -36,17 +36,17 @@ NEXUS-CYBORG/
 2. Open the folder in VS Code.
 3. Start a local server (for example, VS Code Live Server). The Three.js scene uses ES modules and should be served over HTTP rather than opened with `file://`.
 
-## 3D hero features
+## 3D hero asset and provenance
 
-- Procedurally modelled transparent cyborg head using Three.js geometry
-- Cyan holographic shell, wireframe scan mesh and illuminated cybernetic details
-- Floating HUD readouts and targeting markers
-- Animated horizontal scan beam
-- Drifting particle field, orbital guides and diagnostic ticks
-- Subtle pointer-controlled rotation with a neutral return when the pointer leaves
-- Responsive camera framing and reduced-motion-aware animation
+The hero now loads a realistic sci-fi cyborg character as a GLB model and frames it as a tight portrait. The previous procedural geometric head has been removed.
 
-The head is generated in code; no external 3D model file is required. Three.js is loaded from jsDelivr, so the interactive 3D hero requires an internet connection.
+- **Asset:** [Sci-Fi Cyborg Character](https://mint.gg/free-3d-models/sci-fi-cyborg-character)
+- **Format:** GLB, approximately 2.2 MB, with embedded textures
+- **License:** CC0 1.0 Universal, as declared by the asset publisher. The publisher states that the model may be modified and used commercially without attribution.
+- **Runtime delivery:** model is loaded from the publisher's CDN using Three.js GLTFLoader; it is not bundled in this repository.
+- **Visual treatment:** PBR materials, cyan/violet rim lighting, soft beam volumes, scan sweep, particle field, orbit guides, subtle pointer parallax and slow camera drift.
+
+The 3D hero therefore requires an internet connection to load both Three.js and the external GLB asset. If the asset CDN is unavailable, the page reports the projection as offline rather than showing the old geometric placeholder.
 
 ## Deploy
 
@@ -56,7 +56,7 @@ The site is static and can be deployed on Vercel or GitHub Pages. No build comma
 
 - Edit page copy and HUD labels in `index.html`.
 - Adjust the layout and visual styling in `style.css`.
-- Modify the 3D geometry, materials, lights, particles and animation in `cyborg-scene.js`.
+- Modify the GLB framing, lighting, effects and animation in `cyborg-scene.js`.
 - Update navigation and page interactions in `script.js`.
 
 ---
