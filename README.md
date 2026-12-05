@@ -6,7 +6,7 @@ A cyborg-themed landing page for **Techfest, IIT Bombay** — built as a design 
 
 ## Preview
 
-- Live site: https://nexus-cyborg-ss-ed6e.vercel.app
+- Live site: https://nexus-cyborg-five.vercel.app
 - Repository: https://github.com/Haxxyyyy/NEXUS-CYBORG
 - Official event site: https://techfest.org/
 
