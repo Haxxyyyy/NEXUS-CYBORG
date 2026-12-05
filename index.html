@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050816">
+  <meta name="description" content="NEXUS — a concept interface exploring the frontier of cybernetics, artificial intelligence and human potential.">
+  <title>NEXUS — Beyond Human Limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="loader" id="loader" aria-label="Loading NEXUS interface">
+    <div class="loader-mark">N<span>/</span>X</div>
+    <div class="loader-line"><span></span></div>
+    <p>INITIALISING INTERFACE <b id="loadPercent">00</b></p>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="NEXUS home"><span class="brand-symbol">N<span>/</span>X</span><span class="brand-name">NEXUS<small>CYBERNETIC SYSTEMS</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#systems">SYSTEMS</a><a href="#frontier">THE FRONTIER</a><a href="#about">ABOUT</a>
+      <a class="nav-cta" href="#connect">CONNECT <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> SYSTEM ONLINE <span class="eyebrow-divider">/</span> NEXT-GEN HUMANITY</p>
+        <h1>BEYOND<br>HUMAN<span class="gradient-text"> LIMITS.</span></h1>
+        <p class="hero-description">The boundary between human potential and machine intelligence is not a wall. It's a frontier waiting to be explored.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#systems">EXPLORE SYSTEMS <span>↗</span></a><a class="text-link" href="#about">DISCOVER NEXUS <span>→</span></a></div>
+        <div class="hero-meta"><span><b>01</b> / 04 CORE DIVISIONS</span><span>EST. 20XX — FUTURE IN PROGRESS</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract holographic neural core illustration">
+        <div class="visual-label label-top"><span>NEURAL CORE</span><b>NX-01</b></div>
+        <div class="visual-grid"></div>
+        <div class="core-stage">
+          <div class="core-halo"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+          <div class="core-ring ring-one"></div><div class="core-ring ring-two"></div><div class="core-ring ring-three"></div>
+          <div class="core-sphere"><div class="sphere-shine"></div><div class="sphere-cross"></div></div>
+          <div class="core-particle p-one"></div><div class="core-particle p-two"></div><div class="core-particle p-three"></div><div class="core-particle p-four"></div>
+        </div>
+        <div class="visual-label label-bottom"><span>COGNITIVE LINK</span><b class="live-text">● ACTIVE</b></div>
+        <div class="coordinate coord-one">19° 04' 12.8"N</div><div class="coordinate coord-two">72° 52' 31.4"E</div>
+        <div class="side-index">FIG. 001 — SYNTHETIC CONSCIOUSNESS</div>
+      </div>
+      <div class="hero-bottom-line"><span>SCROLL TO INTERFACE</span><span class="scroll-indicator">↓</span><span>HUMAN × MACHINE × TOMORROW</span></div>
+    </section>
+
+    <section class="ticker" aria-label="NEXUS disciplines"><div class="ticker-track"><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>ROBOTICS</span><i>✳</i><span>NEURAL INTERFACES</span><i>✳</i><span>SPACE TECHNOLOGY</span><i>✳</i><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>ROBOTICS</span><i>✳</i><span>NEURAL INTERFACES</span><i>✳</i><span>SPACE TECHNOLOGY</span><i>✳</i></div></section>
+
+    <section class="systems section-wrap section-pad" id="systems">
+      <div class="section-heading reveal"><div><p class="eyebrow">01 — CORE DIVISIONS</p><h2>THE <span class="gradient-text">SYSTEMS.</span></h2></div><p class="section-intro">Four domains. One connected future. Explore the technologies reshaping what it means to be human.</p></div>
+      <div class="system-grid">
+        <article class="system-card reveal"><div class="card-top"><span>NX / 001</span><span class="card-icon">◈</span></div><div class="card-art art-ai"><div class="ai-node"></div><div class="ai-lines"></div></div><h3>Artificial Intelligence</h3><p>Intelligence that learns, adapts and expands the limits of human decision-making.</p><a href="#frontier" class="card-link">EXPLORE DOMAIN <span>↗</span></a></article>
+        <article class="system-card reveal"><div class="card-top"><span>NX / 002</span><span class="card-icon">⌘</span></div><div class="card-art art-robot"><div class="robot-head"><i></i><i></i></div><div class="robot-neck"></div></div><h3>Advanced Robotics</h3><p>Engineering intelligent machines that extend our reach into the physical world.</p><a href="#frontier" class="card-link">EXPLORE DOMAIN <span>↗</span></a></article>
+        <article class="system-card reveal"><div class="card-top"><span>NX / 003</span><span class="card-icon">⌁</span></div><div class="card-art art-neural"><div class="neural-web"></div></div><h3>Neural Interfaces</h3><p>Building new pathways between biological thought and digital possibility.</p><a href="#frontier" class="card-link">EXPLORE DOMAIN <span>↗</span></a></article>
+        <article class="system-card reveal"><div class="card-top"><span>NX / 004</span><span class="card-icon">✳</span></div><div class="card-art art-space"><div class="planet"></div><div class="planet-orbit"></div></div><h3>Space Technology</h3><p>Taking human curiosity further, from orbital infrastructure to deep space.</p><a href="#frontier" class="card-link">EXPLORE DOMAIN <span>↗</span></a></article>
+      </div>
+    </section>
+
+    <section class="frontier section-wrap section-pad" id="frontier">
+      <div class="frontier-visual reveal"><div class="frontier-orb"><div class="orb-core"></div><div class="orb-ring"></div><div class="orb-ring ring-b"></div><span class="orb-caption">EVOLUTION<br>IN PROGRESS</span></div><span class="frontier-stamp">HUMANITY 2.0 / CONCEPT STUDY</span></div>
+      <div class="frontier-copy reveal"><p class="eyebrow">02 — THE FRONTIER</p><h2>EVOLUTION<br>IS A <span class="gradient-text">CHOICE.</span></h2><p>Technology is more than a collection of tools. It is an extension of imagination — a way to solve harder problems, ask better questions and build futures that once felt impossible.</p><p>NEXUS is a conceptual space for the curious minds exploring that intersection.</p><a class="button button-outline" href="#connect">JOIN THE CONVERSATION <span>↗</span></a></div>
+    </section>
+
+    <section class="manifesto section-wrap section-pad" id="about"><p class="eyebrow reveal">03 — OUR PRINCIPLE</p><h2 class="reveal">THE FUTURE ISN'T<br>HUMAN <span class="gradient-text">OR</span> MACHINE.<br>IT'S <span class="gradient-text">BOTH.</span></h2><div class="manifesto-foot reveal"><span>DESIGNING TOMORROW, TODAY.</span><span>IDEAS WITHOUT INTERFERENCE.</span></div></section>
+
+    <section class="connect section-wrap" id="connect"><div class="connect-panel reveal"><div><p class="eyebrow">04 — ESTABLISH CONNECTION</p><h2>READY TO<br><span class="gradient-text">INTERFACE?</span></h2><p>Curiosity is the first connection. Keep exploring, keep questioning, and help shape what comes next.</p></div><a class="button button-primary" href="mailto:hello@nexus.example">INITIATE CONTACT <span>↗</span></a><div class="connect-decoration">N<span>/</span>X</div></div></section>
+  </main>
+
+  <footer class="site-footer section-wrap"><a class="brand" href="#home"><span class="brand-symbol">N<span>/</span>X</span><span class="brand-name">NEXUS<small>CYBERNETIC SYSTEMS</small></span></a><p>AN INDEPENDENT FUTURE-TECH CONCEPT. NOT AN OFFICIAL TECHFEST IIT BOMBAY WEBSITE.</p><span>© <span id="year"></span> NEXUS / ALL SYSTEMS NOMINAL.</span></footer>
+</body>
+</html>
