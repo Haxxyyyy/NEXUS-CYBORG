@@ -1,64 +1,78 @@
-# NEXUS — Cybernetic Interface
+# NEXUS-CYBORG
 
-A responsive, cinematic landing page concept exploring the intersection of human potential, artificial intelligence, robotics, neural interfaces and space technology.
+A cyborg-themed landing page for **Techfest, IIT Bombay** — built as a design assignment by a Techfest Campus Ambassador.
 
-> **Independent concept project.** This is not an official IIT Bombay Techfest website or an official representation of Techfest.
+> Built by humans. Powered by what if.
 
 ## Preview
 
 - Live site: https://nexus-cyborg-ss-ed6e.vercel.app
 - Repository: https://github.com/Haxxyyyy/NEXUS-CYBORG
+- Official event site: https://techfest.org/
+
+## What's on the page
+
+- **Hero** — a synthetic-human portrait drawn live on canvas (wireframe mesh, optic implant, cortical port, scan beam, particles), framed with HUD rails, coordinates and a single magenta accent line.
+- **The lab is open.** — what Techfest is, with a 2×2 HUD panel: 180,000+ annual footfall, 300+ events, 35,000+ competition participants, 20+ countries.
+- **Watch. Build. Compete.** — an accessible module picker (ARIA tablist, arrow-key movement). Each module shows a spec sheet (Format / Flagship and similar rows) plus a visual bay: robot battles, workshops, exhibitions, competitions. On phones it becomes a swipeable rail with an edge fade and "swipe" cue.
+- **From the lab to your hands.** — a boot-sequence circuit trace that draws in on scroll, horizontal on desktop and vertical on mobile, with stage cards and a 30th-edition / December 2026 end node.
+- **Find your build crew.** — the community pitch plus a crew protocol panel.
+- **FAQ** — honest answers, including what this page is and isn't.
+- **Closing CTA** — go from "what if" to "it works."
+
+Primary CTAs ("Explore Techfest", "Find your event") link to **https://techfest.org/** in a new tab. Secondary buttons stay as in-page anchors.
 
 ## Built with
 
-- HTML5
-- CSS3 (responsive layouts, holographic HUD, gradients, scan effects and motion)
-- Vanilla JavaScript
-- Three.js with GLTFLoader for the cinematic 3D hero
+- Semantic HTML5
+- Hand-written CSS3 — design tokens, `clip-path` milled corners, 1px HUD dividers, fluid `clamp()` type and spacing
+- Vanilla JavaScript (no framework, no build step)
+- Canvas 2D for the portrait
+
+Type: **Chakra Petch** (display), **Barlow** (body), **JetBrains Mono** (HUD readouts). There are **no images, no 3D model downloads and no UI libraries** — the portrait and the four bay illustrations are drawn procedurally (canvas / inline SVG), so the page ships no large assets.
 
 ## Project structure
 
 ```
 NEXUS-CYBORG/
-├── index.html
-├── style.css
-├── script.js
-├── cyborg-scene.js
+├── index.html          # page content and inline SVG illustrations
+├── style.css           # design tokens, layout, motion, responsive rules
+├── script.js           # loader, nav, reveals, count-up, module picker, trace
+├── cyborg-visual.js    # the canvas portrait renderer
 └── README.md
 ```
 
 ## Run locally
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Haxxyyyy/NEXUS-CYBORG.git
-   ```
-2. Open the folder in VS Code.
-3. Start a local server (for example, VS Code Live Server). The Three.js scene uses ES modules and should be served over HTTP rather than opened with `file://`.
+The page is static, but `cyborg-visual.js` is an ES module, so serve the folder over HTTP rather than opening `index.html` with `file://`.
 
-## 3D hero asset and provenance
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000
+```
 
-The hero now loads a realistic sci-fi cyborg character as a GLB model and frames it as a tight portrait. The previous procedural geometric head has been removed.
-
-- **Asset:** [Sci-Fi Cyborg Character](https://mint.gg/free-3d-models/sci-fi-cyborg-character)
-- **Format:** GLB, approximately 2.2 MB, with embedded textures
-- **License:** CC0 1.0 Universal, as declared by the asset publisher. The publisher states that the model may be modified and used commercially without attribution.
-- **Runtime delivery:** model is loaded from the publisher's CDN using Three.js GLTFLoader; it is not bundled in this repository.
-- **Visual treatment:** PBR materials, cyan/violet rim lighting, soft beam volumes, scan sweep, particle field, orbit guides, subtle pointer parallax and slow camera drift.
-
-The 3D hero therefore requires an internet connection to load both Three.js and the external GLB asset. If the asset CDN is unavailable, the page reports the projection as offline rather than showing the old geometric placeholder.
+Or use VS Code Live Server, `npx serve`, or any static server.
 
 ## Deploy
 
-The site is static and can be deployed on Vercel or GitHub Pages. No build command is required. Vercel is connected to the repository's `main` branch and deploys new commits automatically.
+No build command, no environment variables.
 
-## Customisation
+- **Vercel** — import the repo, framework preset *Other*, build command empty, output directory `.` . Pushes to `main` deploy automatically.
+- **GitHub Pages** — Settings → Pages → Deploy from branch → `main` / root.
+- **Netlify** — drag the folder into Netlify Drop, or connect the repo with publish directory `.`.
 
-- Edit page copy and HUD labels in `index.html`.
-- Adjust the layout and visual styling in `style.css`.
-- Modify the GLB framing, lighting, effects and animation in `cyborg-scene.js`.
-- Update navigation and page interactions in `script.js`.
+## Accessibility & performance notes
 
----
+- Mobile, tablet and desktop layouts from 320px up; fluid type and spacing.
+- Module picker uses a real tablist: `aria-selected`, labelled panels, arrow keys, Home / End, visible focus.
+- Skip link, labelled landmarks, keyboard-operable FAQ (`<details>`), focus-visible styles.
+- `prefers-reduced-motion` stops the marquee, scan sweep, meters, count-ups, reveal transitions, the circuit-trace draw and the canvas animation loop — the portrait renders as a still.
+- The canvas pauses off-screen and when the tab is hidden, caps device pixel ratio at 2, and the page ships no external JavaScript.
 
-Made as a student concept project. NEXUS is a fictional creative direction, not a real organisation.
+## Content note
+
+Techfest figures on the page are sourced (annual footfall, events and competitions, competition participants, countries, international universities, Robowars finals attendance, and the 30th edition in December 2026). No specific dates, ticket prices, prize pools, fees or event names beyond the four categories are published here; the official site is linked for those.
+
+## Disclaimer
+
+**Independent concept project — not an official Techfest IIT Bombay site.** Made by a Techfest Campus Ambassador; not affiliated with or endorsed by IIT Bombay.
